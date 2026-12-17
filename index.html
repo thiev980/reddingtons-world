@@ -252,8 +252,8 @@ function showView(name){
 let map,markers=[];
 function initMap(){
   map=L.map('map',{center:[30,15],zoom:3,zoomControl:true,attributionControl:false,minZoom:2,maxZoom:16});
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd'}).addTo(map);
-  L.control.attribution({prefix:false,position:'bottomright'}).addAttribution('© <a href="https://carto.com/" style="color:#666">CARTO</a>').addTo(map);
+  L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png',{maxZoom:20}).addTo(map);
+  L.control.attribution({prefix:false,position:'bottomright'}).addAttribution('© <a href="https://stadiamaps.com/" style="color:#666">Stadia Maps</a> © <a href="https://openmaptiles.org/" style="color:#666">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" style="color:#666">OSM</a>').addTo(map);
 
   for(let s=1;s<=10;s++){const o=document.createElement('option');o.value=s;o.textContent='S'+s;document.getElementById('sf').appendChild(o)}
   Object.keys(MC).forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m[0].toUpperCase()+m.slice(1);document.getElementById('mf').appendChild(o)});
